@@ -79,7 +79,7 @@
               (method git-fetch)
               (uri (git-reference
                     (url "https://github.com/Zhen-LinHuo/gradus")
-                    (commit "b8ed4baf061bd25746c14d3f1c9d97d7e6328920")))
+                    (commit "4fa72162e4dbc38a4f94408549802d2a39492ea4")))
               (file-name (git-file-name name version))
               (sha256 (base32
                        "0idzi9nm67qj7rsqfnis4qqzg6s222j8xf9x11py9x9w4ndwnr11"))))
