@@ -24,6 +24,7 @@ of your trust in everything the channel provides:
       (channel
         (name 'capsa)
         (url "https://github.com/Zhen-LinHuo/capsa")
+        (branch "main")
         (introduction
          (make-channel-introduction
           "a35d5ddf0b14149a3f61a93347de3901d0600bb4"
@@ -37,6 +38,13 @@ Then:
 guix pull
 guix install gradus
 ```
+
+The first `guix pull` after adding Capsa warns that the channel is *not
+trusted*. That is Guix confirming a channel you have just introduced: it
+compares the introduction against the channels you already use, and a new one
+is not among them yet. It appears once — after that pull Capsa is part of the
+set, and later pulls are silent. `~/.config/guix/trusted-channels.scm` records
+the channels you trust explicitly if you would rather say so up front.
 
 ## Packages
 

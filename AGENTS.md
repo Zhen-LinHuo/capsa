@@ -29,6 +29,11 @@ Concise, present-tense, forward-looking. State rules, not history.
   forge brands, no machine names. This repository has a public projection and
   a private mirror of the *same* history, so the whole tree is public by
   construction — there is no clipping step to rely on.
+- Every commit is signed, and the keyring carries the keys that sign them:
+  `.guix-authorizations` on `main` lists the fingerprints, and the `keyring`
+  branch holds the matching `.key` files. Adding a committer means adding both
+  — a fingerprint without its key leaves `guix pull` unable to verify anything
+  after the introduction, and a key without a fingerprint authorises nobody.
 - Before adding a package, consider whether it belongs in Guix proper instead.
 
 ## Identity
