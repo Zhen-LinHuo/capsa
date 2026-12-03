@@ -74,15 +74,15 @@
 (define-public gradus
   (package
     (name "gradus")
-    (version "0.3.0")
+    (version "0.5.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
                     (url "https://github.com/Zhen-LinHuo/gradus")
-                    (commit "c9e7256f2c7817c65bfcdd3ca57d6dc498e388d1")))
+                    (commit "b8ed4baf061bd25746c14d3f1c9d97d7e6328920")))
               (file-name (git-file-name name version))
               (sha256 (base32
-                       "11wd0i8ak5lw3rzcmr6x7s9gy0isdbv43zgknnwfvn0ily8c2nf2"))))
+                       "0idzi9nm67qj7rsqfnis4qqzg6s222j8xf9x11py9x9w4ndwnr11"))))
     (build-system trivial-build-system)
     (arguments
      (list
@@ -121,6 +121,11 @@
                         (copy-recursively (string-append source "/" item)
                                           (string-append share "/" item)))
                       (list "bin" "gradus" "manifests"))
+            ;; gradus/version.scm reads VERSION beside the tree root; without
+            ;; it the installer reports 0.0.0-unknown, which is the one thing
+            ;; a provenance must never do.
+            (copy-file (string-append source "/VERSION")
+                       (string-append share "/VERSION"))
             (mkdir-p (string-append out "/bin"))
             (call-with-output-file (string-append out "/bin/gradus")
               (lambda (port)
