@@ -26,6 +26,30 @@ Concise, present-tense, forward-looking. State rules, not history.
   construction — there is no clipping step to rely on.
 - Before adding a package, consider whether it belongs in Guix proper instead.
 
+## Identity
+
+Commits are signed by `Zhen-Lin Huo <zhen-lin.huo@gmx.com>` with key
+`B0F3115E1443673010CE91647C403CA2E7B6861C`, pinned in this repository's own
+git configuration (`git config --local`), never inherited from a global one.
+
+It is written here rather than in a gitignored local layer because the
+identity and the key are this channel's *published* authentication material:
+`.guix-authorizations` carries the same fingerprint and `guix pull` checks
+every commit against it. Nothing about it is private, and everything about it
+needs to be findable by the next person or agent who reads this repository.
+
+There is no local layer at all. The channel is published as a public copy and
+mirrored privately with the *same* history, so anything committed here reaches
+both — `AGENTS.local.md` is gitignored for that reason, not because its
+contents would be sensitive somewhere else.
+
+## Documentation
+
+`README.md` is the whole of it. This channel is a list of packages; a wiki or
+a documentation site would say less than the package definitions themselves
+say. The one rule that follows: when a package is added, the table in the
+README grows with it.
+
 ## Verification
 
 Run the change, do not describe it: `guix build -L. <package>`, then exercise

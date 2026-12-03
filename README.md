@@ -26,7 +26,7 @@ of your trust in everything the channel provides:
         (url "https://github.com/Zhen-LinHuo/capsa")
         (introduction
          (make-channel-introduction
-          "<first signed commit>"
+          "a35d5ddf0b14149a3f61a93347de3901d0600bb4"
           (openpgp-fingerprint
            "B0F3 115E 1443 6730 10CE 9164 7C40 3CA2 E7B6 861C")))))
 ```
