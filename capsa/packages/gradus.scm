@@ -74,15 +74,15 @@
 (define-public gradus
   (package
     (name "gradus")
-    (version "0.5.0")
+    (version "0.6.0")
     (source (origin
               (method git-fetch)
               (uri (git-reference
                     (url "https://github.com/Zhen-LinHuo/gradus")
-                    (commit "4fa72162e4dbc38a4f94408549802d2a39492ea4")))
+                    (commit "635cc30dbd836fdaaac11cdf707419ae3dc24917")))
               (file-name (git-file-name name version))
               (sha256 (base32
-                       "0idzi9nm67qj7rsqfnis4qqzg6s222j8xf9x11py9x9w4ndwnr11"))))
+                       "1cb717drvlbfss8mjkh4gyy2i68vi7acsmrwzdfmw10m7zf840ka"))))
     (build-system trivial-build-system)
     (arguments
      (list
