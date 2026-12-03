@@ -23,12 +23,24 @@ site:
 	$(SITE) mkdocs build --strict
 
 # Publish.  mike owns the version directory; the root is rebuilt from the
-# version just published so that /en/ and /zh/ are peers.
+# version just published so that /en/ and /zh/ are peers there and every page
+# comes from the current build.
 site-deploy:
 	$(SITE) mike deploy --push --update-aliases \
 	  $$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml) latest
-	# mike writes the version directory; the root is the front door.
-	$(SITE) mike set-default --push latest
+	git fetch origin gh-pages
+	mkdir -p .build
+	rm -rf .build/pages-worktree
+	git worktree add --force .build/pages-worktree origin/gh-pages
+	./scripts/publish-root.sh .build/pages-worktree \
+	  $$(sed -n 's|^site_url: ||p' mkdocs.yml) \
+	  $$(sed -n 's|^site_name: ||p' mkdocs.yml)
+	cd .build/pages-worktree && git add -A && \
+	  { git diff --cached --quiet || \
+	    git -c user.name=capsa-docs -c user.email=capsa-docs@localhost \
+	      commit -m "rebuild the published root"; } && \
+	  git push origin HEAD:gh-pages
+	git worktree remove --force .build/pages-worktree
 
 clean:
 	rm -rf site
