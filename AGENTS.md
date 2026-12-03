@@ -29,6 +29,11 @@ Concise, present-tense, forward-looking. State rules, not history.
   forge brands, no machine names. This repository has a public projection and
   a private mirror of the *same* history, so the whole tree is public by
   construction — there is no clipping step to rely on.
+- The branch is `master`, never `main`. `guix pull` looks for `master` unless
+  a channel spec says otherwise, so renaming it would cost every user a
+  `(branch ...)` line and hand them an error naming a branch they never wrote.
+  Guix's own repositories are on `master`; a forge's default is not a reason
+  to contradict the tool that consumes this repository.
 - Every commit is signed, and the keyring carries the keys that sign them:
   `.guix-authorizations` on `main` lists the fingerprints, and the `keyring`
   branch holds the matching `.key` files. Adding a committer means adding both
