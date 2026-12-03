@@ -1,0 +1,72 @@
+# The documentation site.  Built with mkdocs + mkdocs-material + mike, all
+# from PyPI — no node anywhere in the build.
+#
+#   make site            preview locally (strict: a broken link fails)
+#   make site-deploy     publish to the gh-pages branch
+#
+# The site is served from GitHub Pages.  The forge copy of this repository is
+# a mirror of the source, not a second host for the site: it has no Pages
+# capability, so one address serves both audiences.
+site_name: Capsa
+site_description: A Guix channel for the tools this project publishes
+site_url: https://zhen-linhuo.github.io/capsa/
+repo_url: https://github.com/Zhen-LinHuo/capsa
+edit_uri: ""
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+
+plugins:
+  - search
+  - i18n:
+      # docs/<page>.md is English, docs/<page>.zh.md is Chinese.  The locale is
+      # `zh`, not `zh_CN`: Material ships its language partials under the codes
+      # it knows.
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+          fixed_link: /capsa/en/
+        - locale: zh
+          name: 中文
+          build: true
+          fixed_link: /capsa/zh/
+          nav_translations:
+            Home: 首页
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences

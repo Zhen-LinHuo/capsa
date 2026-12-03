@@ -7,3 +7,8 @@ AGENTS.local.md
 /build/
 *.go
 *~
+
+# The documentation site is built, not committed.  gh-pages holds the published
+# copy; the source lives in docs/.
+/site/
+.cache/

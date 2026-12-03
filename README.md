@@ -64,6 +64,23 @@ guix lint -L. gradus           # style and metadata checks
 `-L.` adds this checkout to Guile's load path, which is how `guix build`
 finds `(capsa packages gradus)`.
 
+## 中文摘要
+
+**Capsa 是一个 Guix 通道（channel）**，用来发布这个项目产出的 Guix 工具，
+可以用 `guix install` 直接安装。
+
+通道就是一个 Git 仓库，里面是包定义，由 `guix pull` 读取。所有内容都在你自己的
+机器上从源码构建——没有二进制需要信任，需要认证的只有通道的提交。
+
+在 `~/.config/guix/channels.scm` 里加入 Capsa，然后 `guix pull` 与
+`guix install gradus`。通道的 introduction 写明了它的**第一个签名提交**和
+**签名密钥指纹**；使用之前请先核对指纹——那一对是你信任该通道一切内容的根基。
+
+通道里目前只有 [`gradus`](https://github.com/Zhen-LinHuo/gradus)：
+一个用于 GNU Guix System 的声明式安装器。
+
+---
+
 ## Licence
 
 GPL-3.0-or-later — see [LICENSE](LICENSE).
