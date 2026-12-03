@@ -1,0 +1,5 @@
+;; Channel metadata.  Nothing here is secret: it tells `guix pull' where the
+;; committers' public keys are.
+(channel
+ (version 0)
+ (keyring-reference "keyring"))

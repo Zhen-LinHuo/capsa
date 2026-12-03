@@ -1,0 +1,9 @@
+# The private layer.  Capsa has a public projection and a private mirror of
+# the *same* history, so anything tracked here reaches both — a local file can
+# therefore never be committed.
+AGENTS.local.md
+
+# Build and editor artefacts
+/build/
+*.go
+*~
