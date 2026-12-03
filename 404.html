@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Not found</title>
+    <script>
+      (function () {
+        var prefix = "/capsa/";
+        var path = location.pathname;
+        if (path.indexOf(prefix + "en/") === 0 || path.indexOf(prefix + "zh/") === 0) return;
+        var rest = path.indexOf(prefix) === 0 ? path.slice(prefix.length) : path.replace(/^\//, "");
+        location.replace(prefix + "en/" + rest + location.search + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="/capsa/en/">English</a> · <a href="/capsa/zh/">中文</a></p>
+  </body>
+</html>
