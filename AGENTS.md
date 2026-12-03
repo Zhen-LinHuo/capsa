@@ -20,6 +20,11 @@ Concise, present-tense, forward-looking. State rules, not history.
 - Every commit is signed. The identity and signing key are pinned in this
   repository's own git configuration (`git config --local`), never inherited
   from a global config, so a silent global change cannot re-attribute history.
+- Every push goes to **both** copies: this repository is published on GitHub
+  and mirrored privately with the same history, so `git push origin main` and
+  `git push mirror main` are one operation in two places — a push that reaches
+  only one of them leaves the pair divergent, which the pure-mirror model
+  cannot tolerate. The mirror's URL lives in the local layer, not here.
 - Nothing private enters this repository: no internal hostnames, no private
   forge brands, no machine names. This repository has a public projection and
   a private mirror of the *same* history, so the whole tree is public by
