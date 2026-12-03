@@ -24,7 +24,6 @@ of your trust in everything the channel provides:
       (channel
         (name 'capsa)
         (url "https://github.com/Zhen-LinHuo/capsa")
-        (branch "main")
         (introduction
          (make-channel-introduction
           "a35d5ddf0b14149a3f61a93347de3901d0600bb4"
