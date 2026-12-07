@@ -1,20 +1,20 @@
-;;; templates --- small tools the base system leaves out
+;;; capsa/packages/glibc-getent.scm — query the name service switch, without glibc on PATH
 ;;; Copyright © 2026 Zhen-Lin Huo <zhen-lin.huo@gmx.com>
 ;;;
-;;; This file is part of guix-image-templates.
+;;; This file is part of Capsa.
 ;;;
-;;; guix-image-templates is free software; you can redistribute it and/or
+;;; Capsa is free software; you can redistribute it and/or
 ;;; modify it under the terms of the GNU General Public License as published
 ;;; by the Free Software Foundation; either version 3 of the License, or (at
 ;;; your option) any later version.
 ;;;
-;;; guix-image-templates is distributed in the hope that it will be useful,
+;;; Capsa is distributed in the hope that it will be useful,
 ;;; but WITHOUT ANY WARRANTY; without even the implied warranty of
 ;;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General
 ;;; Public License for more details.
 ;;;
 ;;; You should have received a copy of the GNU General Public License along
-;;; with guix-image-templates.  If not, see <https://www.gnu.org/licenses/>.
+;;; with Capsa.  If not, see <https://www.gnu.org/licenses/>.
 
 ;;; Commentary:
 ;;;

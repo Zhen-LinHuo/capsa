@@ -1,18 +1,14 @@
-;;; Package layer: SD-WAN clients — the three overlay transports this template wire
-;;; treats as P0/P1/P2 (NetBird → EasyTier → ZeroTier).
+;;; capsa/packages/easytier.scm — decentralised mesh VPN client (static build of our fork)
+;;; Copyright © 2026 Zhen-Lin Huo <zhen-lin.huo@gmx.com>
 ;;;
-;;; Layer policy: only what the upstream channels cannot supply lands here.
-;;;   zerotier  — packaged by nonguix, imported as-is by the host layer.
-;;;   netbird   — Go, CGO-free: use the upstream static release (same Route A
-;;;               as mihomo; a source build would drag the Go toolchain in).
-;;;   easytier  — Rust: a source build needs cargo + crates.io, neither of
-;;;               which is reachable from the build sandbox here.  Ship a static
-;;;               build of OUR fork, vendored into assets/ so the medium builds
-;;;               without a route to github.com.
+;;; This file is part of Capsa.
 ;;;
-;;; None of these packages carries configuration.  Overlay membership is
-;;; *credentials* (setup keys, network ids, shared secrets) and lives in the
-;;; provisioning step, never in the store.
+;;; The P1 overlay.  Rust: a source build needs cargo and crates.io, neither
+;;; reachable from the build sandbox, and this is OUR fork
+;;; (2.7.1-alrcatraz.1) so no public mirror carries it — the bytes are
+;;; vendored into assets/ for that reason as much as for the network.
+;;; 
+;;; Carries no configuration, for the same reason as netbird.
 
 (define-module (capsa packages easytier)
   #:use-module (guix download)

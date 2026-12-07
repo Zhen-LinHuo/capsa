@@ -1,4 +1,7 @@
 ;;; Floorp — the desktop browser, packaged as the official prebuilt binary.
+;;; Copyright © 2026 Zhen-Lin Huo <zhen-lin.huo@gmx.com>
+;;;
+;;; This file is part of Capsa.
 ;;;
 ;;; Why vendored-vs-url-fetch: the appliance medium builds with no route to
 ;;; github.com (see sdwan.scm), but Floorp is a desktop-only package that the

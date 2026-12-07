@@ -1,4 +1,7 @@
-;;; templates/packages/storage.scm — quota tools, which Guix does not carry.
+;;; capsa/packages/quota.scm — quota tools, which Guix does not carry.
+;;; Copyright © 2026 Zhen-Lin Huo <zhen-lin.huo@gmx.com>
+;;;
+;;; This file is part of Capsa.
 ;;;
 ;;; SPDX-License-Identifier: GPL-3.0-or-later
 ;;;

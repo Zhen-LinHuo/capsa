@@ -1,18 +1,16 @@
-;;; Package layer: SD-WAN clients — the three overlay transports this template wire
-;;; treats as P0/P1/P2 (NetBird → EasyTier → ZeroTier).
+;;; capsa/packages/netbird.scm — WireGuard-based overlay network client (static release)
+;;; Copyright © 2026 Zhen-Lin Huo <zhen-lin.huo@gmx.com>
 ;;;
-;;; Layer policy: only what the upstream channels cannot supply lands here.
-;;;   zerotier  — packaged by nonguix, imported as-is by the host layer.
-;;;   netbird   — Go, CGO-free: use the upstream static release (same Route A
-;;;               as mihomo; a source build would drag the Go toolchain in).
-;;;   easytier  — Rust: a source build needs cargo + crates.io, neither of
-;;;               which is reachable from the build sandbox here.  Ship a static
-;;;               build of OUR fork, vendored into assets/ so the medium builds
-;;;               without a route to github.com.
+;;; This file is part of Capsa.
 ;;;
+;;; One of the three overlay transports this channel wires as P0/P1/P2
+;;; (NetBird → EasyTier → ZeroTier).  Go and CGO-free, so the upstream static
+;;; release is used: a source build would drag the whole Go toolchain in.
+;;; Vendored so the medium builds with no route to github.com.
+;;; 
 ;;; None of these packages carries configuration.  Overlay membership is
-;;; *credentials* (setup keys, network ids, shared secrets) and lives in the
-;;; provisioning step, never in the store.
+;;; *credentials* (setup keys, network ids, shared secrets) and belongs to the
+;;; provisioning step, never to the store.
 
 (define-module (capsa packages netbird)
   #:use-module (guix download)

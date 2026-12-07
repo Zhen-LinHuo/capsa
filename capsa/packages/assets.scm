@@ -1,3 +1,14 @@
+;;; capsa/packages/assets.scm — locate a file that ships with this repository
+;;; Copyright © 2026 Zhen-Lin Huo <zhen-lin.huo@gmx.com>
+;;;
+;;; This file is part of Capsa.
+;;;
+;;; Shared helpers every package here leans on: the vendored-asset resolver,
+;;; the GitHub mirror list used where github.com is unreachable, and the
+;;; geodata lookup.  They live in one file so a package that needs two of them
+;;; imports one module rather than three, and so the mirror policy has a single
+;;; place to be stated.
+
 ;;; Shared helper: locate a file that ships with this repository.
 ;;;
 ;;; Assets are vendored binaries and keys.  They must be reachable from a build
