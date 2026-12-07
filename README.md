@@ -9,8 +9,11 @@ A Guix channel: the Guix-related tools this project publishes, as packages you
 can install with `guix install`.
 
 A channel is a Git repository of package definitions that `guix pull` reads.
-Everything in it is built from source on your machine — there are no binaries
-to trust, only the channel's commits to authenticate.
+Most of what it provides is built from source on your machine — there are no
+binaries to trust, only the channel's commits to authenticate.  A minority is
+vendored (see Packages below); those arrive as ordinary files whose integrity
+the package's sha256 decides, so the commits remain the only thing to
+authenticate.
 
 ## Quick start
 
@@ -50,6 +53,26 @@ the channels you trust explicitly if you would rather say so up front.
 | Package | What it is |
 |:--|:--|
 | [`gradus`](https://github.com/Zhen-LinHuo/gradus) | A declarative installer for GNU Guix System — the output is a `config.scm` |
+| `mihomo` | Rule-based proxy / tunnel core (meta fork of Clash) |
+| `dnsproxy` | DNS proxy with DoH, DoH3, DoQ, DoT and DNSCrypt upstreams |
+| `mihomo-geodata` | GeoSite database for mihomo (dated release) |
+| `mihomo-geoip` | GeoIP database for mihomo (dated release) |
+| `metacubexd` | Web dashboard for a mihomo/Clash core |
+| `metacubexd-launcher` | Desktop entry that opens the mihomo dashboard |
+| `netbird` | WireGuard-based overlay network client (static release) |
+| `easytier` | Decentralised mesh VPN client (static build from our fork) |
+| `floorp` | Web browser based on Firefox (official prebuilt binary) |
+| `quota` | Tools for the Linux disk quota subsystem |
+| `glibc-getent` | Query the name service switch, without glibc on PATH |
+
+Packages come from two places.  `gradus`, `floorp`, `metacubexd`,
+`mihomo-geodata` and `mihomo-geoip` are pinned to a public release URL, so the
+channel itself carries no bytes for them — the sha256 in each origin is what
+decides the derivation.  `dnsproxy`, `netbird`, `easytier` and `quota` are
+**vendored** under `capsa/assets/` instead: their build hosts cannot reach the
+upstream reliably, and `easytier` is a self-built release that no public mirror
+carries at all.  Those are ordinary files in this repository — verify them by
+the hash in the package, not by where they came from.
 
 ## Development
 
