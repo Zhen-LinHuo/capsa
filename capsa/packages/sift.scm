@@ -55,6 +55,10 @@
 (define-public sift
   (package
     (name "sift")
+    ;; The package's version names the fork; the program still reports `1.45.1',
+    ;; which is upstream's number and travels in its VERSION file.  Two numbers,
+    ;; two facts: which release of sift this is, and which revision of our patch
+    ;; rides on it.  When PR #36 lands upstream this becomes the tag it lands in.
     (version "1.45.1-zlh.1")
     ;; Vendored rather than fetched, for the reason capsa/assets/sift/PROVENANCE
     ;; records: a build host had no working route to github.com, and the commit
