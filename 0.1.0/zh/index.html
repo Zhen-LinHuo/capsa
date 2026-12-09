@@ -365,10 +365,60 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="包">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网络覆盖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代理栈
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        系统与桌面
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开发
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         仓库结构
@@ -379,7 +429,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         开发
@@ -443,10 +493,60 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="包">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网络覆盖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代理栈
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        系统与桌面
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开发
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         仓库结构
@@ -457,7 +557,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         开发
@@ -502,13 +602,16 @@
 <span class="w">           </span><span class="s">"B0F3 115E 1443 6730 10CE 9164 7C40 3CA2 E7B6 861C"</span><span class="p">)))))</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>guix<span class="w"> </span>pull
-guix<span class="w"> </span>install<span class="w"> </span>gradus
+guix<span class="w"> </span>install<span class="w"> </span>gradus<span class="w">          </span><span class="c1"># 或者下面表里的任何一件</span>
 </code></pre></div>
 <p><strong>使用前请先核对上面的指纹是否与本页一致。</strong> introduction 是你信任该通道一切内容
 的根基：它指明了第一个签名提交和签名它的密钥，而 Guix 会拒绝任何与之不符的历史。</p>
 <p>第一次 <code>guix pull</code> 会警告该通道「不受信任」。这是 Guix 在确认你刚刚引入的通道——
 它只出现一次，之后的 pull 不再提示。</p>
 <h2 id="_2">包<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>十三个包，按用途分组，而不是按加入的顺序。一个包出现在这里，是因为 Guix 不提供它而舰队里
+有东西要用它；<code>quota</code> 与 <code>glibc-getent</code> 各自在自己的文件里说明了理由。</p>
+<h3 id="_3">网络覆盖<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -518,24 +621,119 @@ guix<span class="w"> </span>install<span class="w"> </span>gradus
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="https://github.com/Zhen-LinHuo/gradus"><code>gradus</code></a></td>
-<td style="text-align: left;">用于 GNU Guix System 的声明式安装器——输出是一份 <code>config.scm</code></td>
+<td style="text-align: left;"><code>easytier</code></td>
+<td style="text-align: left;">跑在 TCP/UDP/QUIC/WebSocket 上的点对点网状网络</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>netbird</code></td>
+<td style="text-align: left;">建在 WireGuard 上的点对点覆盖网，带 SSO 支撑的访问控制</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_3">仓库结构<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>通道被刻意保持很小：包定义，以及两个使它成为通道的文件。</p>
+<h3 id="_4">代理栈<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>一个按规则路由的代理，Guix 没有把它的四部分打在一起：核心、驱动它的面板、以及它据以匹配的
+两份地理数据文件。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">包</th>
+<th style="text-align: left;">是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>mihomo</code></td>
+<td style="text-align: left;">代理核心：按规则路由流量——域名后缀、IP 段、地理数据</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>metacubexd</code></td>
+<td style="text-align: left;">面向 mihomo 核心的静态控制面板</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>metacubexd-launcher</code></td>
+<td style="text-align: left;">一个桌面项，把浏览器指向核心的 <code>/ui</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mihomo-geodata</code></td>
+<td style="text-align: left;"><code>GeoSite.dat</code>，规则匹配用的域名集合</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mihomo-geoip</code></td>
+<td style="text-align: left;"><code>GeoIP.dat</code>，<code>geodata-mode</code> 打开时 <code>GEOIP</code> 规则匹配的东西</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dnsproxy</code></td>
+<td style="text-align: left;">面向单机或一个局域网的转发解析器</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">系统与桌面<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">包</th>
+<th style="text-align: left;">是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>gradus</code></td>
+<td style="text-align: left;">用于 GNU Guix System 的声明式安装器——输出是一份 <code>config.scm</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>floorp</code></td>
+<td style="text-align: left;">派生自 Firefox 的浏览器，包装官方构建</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>quota</code></td>
+<td style="text-align: left;">Linux VFS 配额的用户态那一半：<code>repquota</code>、<code>setquota</code>、<code>edquota</code>、<code>quotaon</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>glibc-getent</code></td>
+<td style="text-align: left;">只要 GNU C 库里的 <code>getent</code>，给系统 profile 不把 glibc 放进 <code>PATH</code> 的主机用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_6">开发<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">包</th>
+<th style="text-align: left;">是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>sift</code></td>
+<td style="text-align: left;">Scheme、Emacs Lisp 与 Common Lisp 的格式化器与 linter，来自我们的 fork</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>sift</code> 从 fork 打包，而那个 fork 就是要害。</strong> <code>compile-text/status</code> 本来就为语言服务器跑过某个
+dialect 的编译器，除此之外没有别人用它，所以 <code>sift lint</code> 与 <code>sift ci</code> 报不出未绑定的名字或错误的
+参数数量。fork 把它接到这两条命令上，藏在 <code>--compiler</code> 后面。补丁是
+<a href="https://github.com/jjba23/sift/pull/36">上游 PR #36</a>；合并之后，包的源会回到上游，这段说明也就
+可以删掉。</p>
+<p>这个包提供程序的全功能，不是只给 Guile 那一角。每个 dialect 的编译器、以及源码下载所需的
+<code>curl</code>/<code>tar</code>，都在运行期探测、找不到就跳过——所以装上 SBCL 就多出 Common Lisp 诊断，这里一个字
+都不用改；而两样都不装的人也不会被迫背负它们。</p>
+<h2 id="_7">仓库结构<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>包定义、两个使它成为通道的文件，以及构建自己取不回来的那些随仓源。</p>
 <div class="highlight"><pre><span></span><code>.guix-channel       通道元数据——要认证的 keyring 分支
 .guix-authorizations
 capsa/packages/     每个包一个模块
+capsa/assets/       随仓的源与数据，每个目录带一份 PROVENANCE
 LICENSE
 README.md
 </code></pre></div>
-<h2 id="_4">开发<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p><strong>当一次抓取无法依赖时，资产就随仓。</strong> 每个目录带一份 <code>PROVENANCE</code>，写明这些字节是什么、从哪来、
+裁掉了什么、以及怎么重建这个文件。<code>sift</code> 在这里是因为某台构建机到 github.com 没有可用路由；
+<code>mihomo-geodata</code> 与 <code>mihomo-geoip</code> 则是因为地理数据有 27 MB 且经常变。</p>
+<h2 id="_8">开发<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>一个包把某个源仓库固定在某个提交上。要改变包构建的内容，就在它自己的提交里
 改变这个固定点：</p>
-<div class="highlight"><pre><span></span><code>guix<span class="w"> </span>build<span class="w"> </span>-L.<span class="w"> </span>gradus<span class="w">          </span><span class="c1"># 按当前通道构建</span>
-guix<span class="w"> </span>lint<span class="w"> </span>-L.<span class="w"> </span>gradus<span class="w">           </span><span class="c1"># 风格与元数据检查</span>
+<div class="highlight"><pre><span></span><code>guix<span class="w"> </span>build<span class="w"> </span>-L.<span class="w"> </span>gradus<span class="w"> </span>sift<span class="w">     </span><span class="c1"># 按当前通道构建</span>
+guix<span class="w"> </span>lint<span class="w"> </span>-L.<span class="w"> </span>gradus<span class="w"> </span>sift<span class="w">      </span><span class="c1"># 风格与元数据检查</span>
 </code></pre></div>
 <p><code>-L.</code> 把这个检出加入 Guile 的加载路径——<code>guix build</code> 正是靠它找到
 <code>(capsa packages gradus)</code>。</p>
