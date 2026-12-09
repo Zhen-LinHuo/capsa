@@ -14,10 +14,10 @@ GUILE  = guix shell -q guix guile --
 SITE   = UV_PYTHON_DOWNLOADS=never uv run --locked
 
 check:
-	$(GUILE) guix build -L. gradus
+	$(GUILE) guix build -L. gradus sift
 
 lint:
-	$(GUILE) guix lint -L. gradus
+	$(GUILE) guix lint -L. gradus sift
 
 site:
 	$(SITE) mkdocs build --strict

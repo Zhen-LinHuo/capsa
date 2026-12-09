@@ -1,0 +1,31 @@
+sift 1.45.1-zlh.1 — source tree, vendored.
+
+Upstream   https://github.com/jjba23/sift at v1.45.1
+Fork       https://github.com/Zhen-LinHuo/sift at 58eeb919af50d79ee46d66305a5f47e4a5e572e8
+Asset      sift-1.45.1-zlh.1.tar.gz
+           sha256 0bb13ea84aa29b8f48bd3ec4edee88b3a979019c2ce7bbbc64621b7838726a98
+Why vendored  Two reasons, one of them measured here.  The fork carries
+              `--compiler', which is what makes `sift lint` answer a semantic
+              question at all; and a `git-fetch` origin points at github.com,
+              which a build host had no working route to — the fetch failed with
+              a GnuTLS handshake error on both the shallow and the full attempt,
+              and every content-addressed mirror answered 404 because the commit
+              is not in Guix's cache.  A source that cannot be fetched is not a
+              source, so the bytes ship with the channel.
+
+Trimmed      The tree is upstream's, minus `badges/`, `assets/`, `resources/`,
+             `tests/`, `benchmarks/`, `.github/` and `doc/`: CI badge images,
+             screenshots and a demo GIF the program never reads, and the test
+             and documentation trees that need `guile-veritas` and `guile-dokgen`
+             to run.  863 files become 149, and 3.0 MB becomes 448 KB.  What is
+             kept — `src/`, `bin/`, `web/`, `editors/`, `emacs/`, `etc/`,
+             `packaging/`, the licence and the project files — is the program,
+             its launcher and everything it reads at run time.
+
+Licence    MIT (Expat), upstream.  `LICENSE` travels with the tree.
+
+Restoring  To rebuild this file from the fork:
+             git archive --format=tar.gz --prefix=sift-1.45.1-zlh.1/ \
+               -o sift.tar.gz 58eeb919af50d79ee46d66305a5f47e4a5e572e8
+           then unpack, remove the six directories named under Trimmed, and
+           repack.  The sha256 above is what the package pins.
