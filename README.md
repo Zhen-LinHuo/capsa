@@ -64,15 +64,25 @@ the channels you trust explicitly if you would rather say so up front.
 | `floorp` | Web browser based on Firefox (official prebuilt binary) |
 | `quota` | Tools for the Linux disk quota subsystem |
 | `glibc-getent` | Query the name service switch, without glibc on PATH |
+| `sift` | Formatter and linter for Scheme, Emacs Lisp and Common Lisp, from our fork |
 
 Packages come from two places.  `gradus`, `floorp`, `metacubexd`,
 `mihomo-geodata` and `mihomo-geoip` are pinned to a public release URL, so the
 channel itself carries no bytes for them — the sha256 in each origin is what
-decides the derivation.  `dnsproxy`, `netbird`, `easytier` and `quota` are
-**vendored** under `capsa/assets/` instead: their build hosts cannot reach the
-upstream reliably, and `easytier` is a self-built release that no public mirror
-carries at all.  Those are ordinary files in this repository — verify them by
-the hash in the package, not by where they came from.
+decides the derivation.  `dnsproxy`, `netbird`, `easytier`, `quota` and
+`sift` are **vendored** under `capsa/assets/` instead: their build hosts cannot
+reach the upstream reliably, `easytier` is a self-built release that no public
+mirror carries at all, and `sift`'s commit is in neither Guix's cache nor any
+content-addressed mirror, so a `git-fetch` origin failed outright.  Those are
+ordinary files in this repository — verify them by the hash in the package, not
+by where they came from.
+
+**`sift` comes from our fork.** `compile-text/status` already ran a dialect's
+compiler for the language server and nothing else used it, so `sift lint` and
+`sift ci` could not report an unbound name or a wrong argument count.  The fork
+puts it on both, behind `--compiler`; the patch is
+[upstream PR #36](https://github.com/jjba23/sift/pull/36).  When that lands the
+source returns to upstream.
 
 ## Development
 
@@ -80,8 +90,8 @@ A package pins a source repository at a commit. To change what a package
 builds, change that pin in its own commit:
 
 ```sh
-guix build -L. gradus          # build the channel as it stands
-guix lint -L. gradus           # style and metadata checks
+guix build -L. gradus sift     # build the channel as it stands
+guix lint -L. gradus sift      # style and metadata checks
 ```
 
 `-L.` adds this checkout to Guile's load path, which is how `guix build`
@@ -99,8 +109,16 @@ finds `(capsa packages gradus)`.
 `guix install gradus`。通道的 introduction 写明了它的**第一个签名提交**和
 **签名密钥指纹**；使用之前请先核对指纹——那一对是你信任该通道一切内容的根基。
 
-通道里目前只有 [`gradus`](https://github.com/Zhen-LinHuo/gradus)：
-一个用于 GNU Guix System 的声明式安装器。
+通道里有十三件：网络覆盖（`easytier`、`netbird`），代理栈（`mihomo`、
+`metacubexd`、`mihomo-geodata`、`mihomo-geoip`、`dnsproxy`），系统与桌面
+（[`gradus`](https://github.com/Zhen-LinHuo/gradus)、`floorp`、`quota`、
+`glibc-getent`），以及开发工具（`sift`）。上面的 Packages 一节是完整的表，
+每件的用途写在那里。
+
+`sift` 来自我们的 fork：它给 `sift lint` 与 `sift ci` 加上了 `--compiler`，
+于是未绑定的名字和错误的参数数量会被报出来——`compile-text/status` 本来就为语言
+服务器跑过编译器，除此之外没有别人用它。补丁是
+[上游 PR #36](https://github.com/jjba23/sift/pull/36)。
 
 ---
 

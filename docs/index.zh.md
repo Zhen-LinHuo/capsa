@@ -23,7 +23,7 @@ Capsa 是一个 **Guix 通道（channel）**——一个由包定义组成的 Gi
 
 ```sh
 guix pull
-guix install gradus
+guix install gradus          # 或者下面表里的任何一件
 ```
 
 **使用前请先核对上面的指纹是否与本页一致。** introduction 是你信任该通道一切内容
@@ -34,10 +34,44 @@ guix install gradus
 
 ## 包
 
+十三个包，按用途分组，而不是按加入的顺序。一个包出现在这里，是因为 Guix 不提供它而舰队里
+有东西要用它；`quota` 与 `glibc-getent` 各自在自己的文件里说明了理由。
+
+### 网络覆盖
+
 | 包 | 是什么 |
 |:--|:--|
-| [`gradus`](https://github.com/Zhen-LinHuo/gradus) | 用于 GNU Guix System 的声明式安装器——输出是一份 `config.scm` |
-| [`sift`](https://github.com/jjba23/sift) | Scheme、Emacs Lisp 与 Common Lisp 的格式化器与 linter。从我们的 fork 打包，该 fork 加了 `--compiler` |
+| `easytier` | 跑在 TCP/UDP/QUIC/WebSocket 上的点对点网状网络 |
+| `netbird` | 建在 WireGuard 上的点对点覆盖网，带 SSO 支撑的访问控制 |
+
+### 代理栈
+
+一个按规则路由的代理，Guix 没有把它的四部分打在一起：核心、驱动它的面板、以及它据以匹配的
+两份地理数据文件。
+
+| 包 | 是什么 |
+|:--|:--|
+| `mihomo` | 代理核心：按规则路由流量——域名后缀、IP 段、地理数据 |
+| `metacubexd` | 面向 mihomo 核心的静态控制面板 |
+| `metacubexd-launcher` | 一个桌面项，把浏览器指向核心的 `/ui` |
+| `mihomo-geodata` | `GeoSite.dat`，规则匹配用的域名集合 |
+| `mihomo-geoip` | `GeoIP.dat`，`geodata-mode` 打开时 `GEOIP` 规则匹配的东西 |
+| `dnsproxy` | 面向单机或一个局域网的转发解析器 |
+
+### 系统与桌面
+
+| 包 | 是什么 |
+|:--|:--|
+| `gradus` | 用于 GNU Guix System 的声明式安装器——输出是一份 `config.scm` |
+| `floorp` | 派生自 Firefox 的浏览器，包装官方构建 |
+| `quota` | Linux VFS 配额的用户态那一半：`repquota`、`setquota`、`edquota`、`quotaon` |
+| `glibc-getent` | 只要 GNU C 库里的 `getent`，给系统 profile 不把 glibc 放进 `PATH` 的主机用 |
+
+### 开发
+
+| 包 | 是什么 |
+|:--|:--|
+| `sift` | Scheme、Emacs Lisp 与 Common Lisp 的格式化器与 linter，来自我们的 fork |
 
 **`sift` 从 fork 打包，而那个 fork 就是要害。** `compile-text/status` 本来就为语言服务器跑过某个
 dialect 的编译器，除此之外没有别人用它，所以 `sift lint` 与 `sift ci` 报不出未绑定的名字或错误的
@@ -51,15 +85,20 @@ dialect 的编译器，除此之外没有别人用它，所以 `sift lint` 与 `
 
 ## 仓库结构
 
-通道被刻意保持很小：包定义，以及两个使它成为通道的文件。
+包定义、两个使它成为通道的文件，以及构建自己取不回来的那些随仓源。
 
 ```text
 .guix-channel       通道元数据——要认证的 keyring 分支
 .guix-authorizations
 capsa/packages/     每个包一个模块
+capsa/assets/       随仓的源与数据，每个目录带一份 PROVENANCE
 LICENSE
 README.md
 ```
+
+**当一次抓取无法依赖时，资产就随仓。** 每个目录带一份 `PROVENANCE`，写明这些字节是什么、从哪来、
+裁掉了什么、以及怎么重建这个文件。`sift` 在这里是因为某台构建机到 github.com 没有可用路由；
+`mihomo-geodata` 与 `mihomo-geoip` 则是因为地理数据有 27 MB 且经常变。
 
 ## 开发
 
@@ -67,8 +106,8 @@ README.md
 改变这个固定点：
 
 ```sh
-guix build -L. gradus          # 按当前通道构建
-guix lint -L. gradus           # 风格与元数据检查
+guix build -L. gradus sift     # 按当前通道构建
+guix lint -L. gradus sift      # 风格与元数据检查
 ```
 
 `-L.` 把这个检出加入 Guile 的加载路径——`guix build` 正是靠它找到

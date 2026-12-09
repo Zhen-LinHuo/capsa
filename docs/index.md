@@ -25,7 +25,7 @@ channel's introduction names the commit and key that start that chain.
 
 ```sh
 guix pull
-guix install gradus
+guix install gradus          # or any package in the tables below
 ```
 
 **Check the fingerprint above against this page before you use it.** The
@@ -39,10 +39,45 @@ pulls are silent.
 
 ## Packages
 
+Thirteen packages, grouped by what they are for rather than by the order they
+were added. A package is here when Guix does not carry it and something in the
+fleet needs it; `quota` and `glibc-getent` say why in their own files.
+
+### Network overlay
+
 | Package | What it is |
 |:--|:--|
-| [`gradus`](https://github.com/Zhen-LinHuo/gradus) | A declarative installer for GNU Guix System — the output is a `config.scm` |
-| [`sift`](https://github.com/jjba23/sift) | A formatter and linter for Scheme, Emacs Lisp and Common Lisp. Packaged from our fork, which adds `--compiler` |
+| `easytier` | A peer-to-peer mesh over TCP/UDP/QUIC/WebSocket |
+| `netbird` | A peer-to-peer overlay on WireGuard with SSO-backed access control |
+
+### Proxy stack
+
+The four parts of a rule-routing proxy that Guix does not package together: the
+core, the panel that drives it, and the two geodata files it matches against.
+
+| Package | What it is |
+|:--|:--|
+| `mihomo` | The proxy core: routes traffic by rule — domain suffixes, IP ranges, geodata |
+| `metacubexd` | A static control panel for a mihomo core |
+| `metacubexd-launcher` | A desktop entry that points a browser at the core's `/ui` |
+| `mihomo-geodata` | `GeoSite.dat`, the domain sets a rule matches |
+| `mihomo-geoip` | `GeoIP.dat`, what `GEOIP` rules match when `geodata-mode` is on |
+| `dnsproxy` | A forwarding resolver for a single host or a LAN |
+
+### System and desktop
+
+| Package | What it is |
+|:--|:--|
+| `gradus` | A declarative installer for GNU Guix System — the output is a `config.scm` |
+| `floorp` | A Firefox-derived browser, wrapping the official build |
+| `quota` | The userland half of Linux VFS quotas: `repquota`, `setquota`, `edquota`, `quotaon` |
+| `glibc-getent` | Just `getent` from the GNU C Library, for a host whose system profile keeps glibc out of `PATH` |
+
+### Development
+
+| Package | What it is |
+|:--|:--|
+| `sift` | A formatter and linter for Scheme, Emacs Lisp and Common Lisp, from our fork |
 
 **`sift` is packaged from a fork, and the fork is the point.** `compile-text/status`
 already ran a dialect's compiler for the language server and nothing else used it,
@@ -58,16 +93,23 @@ no change here — and a user who installs neither is not made to carry them.
 
 ## Repository layout
 
-The channel is deliberately small: package definitions, and the two files that
-make it a channel.
+Package definitions, the files that make it a channel, and the vendored sources
+a build cannot fetch for itself.
 
 ```text
 .guix-channel       channel metadata — the keyring branch to authenticate against
 .guix-authorizations
 capsa/packages/     one module per package
+capsa/assets/       vendored sources and data, each with its PROVENANCE
 LICENSE
 README.md
 ```
+
+**An asset is vendored when a fetch cannot be relied on**, and each directory
+carries a `PROVENANCE` naming what the bytes are, where they came from, what was
+trimmed, and how to rebuild the file. `sift` is there because a build host had no
+working route to github.com; `mihomo-geodata` and `mihomo-geoip` because geodata
+is 27 MB that changes often.
 
 ## Development
 
