@@ -42,6 +42,19 @@ pulls are silent.
 | Package | What it is |
 |:--|:--|
 | [`gradus`](https://github.com/Zhen-LinHuo/gradus) | A declarative installer for GNU Guix System — the output is a `config.scm` |
+| [`sift`](https://github.com/jjba23/sift) | A formatter and linter for Scheme, Emacs Lisp and Common Lisp. Packaged from our fork, which adds `--compiler` |
+
+**`sift` is packaged from a fork, and the fork is the point.** `compile-text/status`
+already ran a dialect's compiler for the language server and nothing else used it,
+so `sift lint` and `sift ci` could not report an unbound name or a wrong argument
+count. The fork puts it on both, behind `--compiler`. The patch is
+[upstream PR #36](https://github.com/jjba23/sift/pull/36); when it lands, the
+package's source returns to upstream and this note goes away.
+
+The package carries the program's full function, not the Guile corner of it. Each
+dialect's compiler and the `curl`/`tar` a source download needs are probed at run
+time and skipped when absent, so installing SBCL adds Common Lisp diagnostics with
+no change here — and a user who installs neither is not made to carry them.
 
 ## Repository layout
 
@@ -62,8 +75,8 @@ A package pins a source repository at a commit. Change what a package builds by
 changing that pin, in its own commit:
 
 ```sh
-guix build -L. gradus          # build the channel as it stands
-guix lint -L. gradus           # style and metadata checks
+guix build -L. gradus sift     # build the channel as it stands
+guix lint -L. gradus sift      # style and metadata checks
 ```
 
 `-L.` adds the checkout to Guile's load path, which is how `guix build` finds

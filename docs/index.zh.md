@@ -37,6 +37,17 @@ guix install gradus
 | 包 | 是什么 |
 |:--|:--|
 | [`gradus`](https://github.com/Zhen-LinHuo/gradus) | 用于 GNU Guix System 的声明式安装器——输出是一份 `config.scm` |
+| [`sift`](https://github.com/jjba23/sift) | Scheme、Emacs Lisp 与 Common Lisp 的格式化器与 linter。从我们的 fork 打包，该 fork 加了 `--compiler` |
+
+**`sift` 从 fork 打包，而那个 fork 就是要害。** `compile-text/status` 本来就为语言服务器跑过某个
+dialect 的编译器，除此之外没有别人用它，所以 `sift lint` 与 `sift ci` 报不出未绑定的名字或错误的
+参数数量。fork 把它接到这两条命令上，藏在 `--compiler` 后面。补丁是
+[上游 PR #36](https://github.com/jjba23/sift/pull/36)；合并之后，包的源会回到上游，这段说明也就
+可以删掉。
+
+这个包提供程序的全功能，不是只给 Guile 那一角。每个 dialect 的编译器、以及源码下载所需的
+`curl`/`tar`，都在运行期探测、找不到就跳过——所以装上 SBCL 就多出 Common Lisp 诊断，这里一个字
+都不用改；而两样都不装的人也不会被迫背负它们。
 
 ## 仓库结构
 
