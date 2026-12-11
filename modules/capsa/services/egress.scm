@@ -354,7 +354,10 @@ everything else to the local DoH forwarder.")))
   (direct-mode     egress-mode-switch-direct-mode (default "direct"))
   ;; Vixie cron syntax, as accepted by shepherd-timer.  Every two minutes keeps
   ;; the reaction to a network change short without costing anything measurable.
-  (schedule        egress-mode-switch-schedule (default "*/2 * * * *")))
+  (schedule        egress-mode-switch-schedule (default "*/2 * * * *"))
+  ;; #f keeps the timer declared but never scheduled: the capability is part of
+  ;; the system, while the mode stays under manual WebUI control.
+  (enabled?        egress-mode-switch-enabled? (default #t)))
 
 (define (egress-mode-switch-script config)
   ;; A POSIX shell script, not a Scheme program: the job reads the neighbour
@@ -410,8 +413,10 @@ everything else to the local DoH forwarder.")))
   (service-type
    (name 'egress-mode-switch)
    (extensions (list (service-extension shepherd-root-service-type
-                                        (lambda (config)
-                                          (list (egress-mode-switch-timer config))))))
+                                          (lambda (config)
+                                            (if (egress-mode-switch-enabled? config)
+                                                (list (egress-mode-switch-timer config))
+                                                '())))))
    (default-value (egress-mode-switch-configuration))
    (description "Flip mihomo between rule and direct mode according to the
 identity of the default gateway.")))
