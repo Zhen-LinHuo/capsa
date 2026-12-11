@@ -32,7 +32,8 @@
             netbird-service-type
             netbird-configuration
             easytier-service-type
-            easytier-configuration))
+            easytier-configuration
+            easytier-configuration-extra-arguments))
 
 ;;; ---------------------------------------------------------------------------
 ;;; ZeroTier
@@ -147,11 +148,19 @@
   easytier-configuration make-easytier-configuration
   easytier-configuration?
   (package     easytier-configuration-package (default easytier))
-  (config-file easytier-configuration-config-file (default "/etc/sdwan/easytier.toml")))
+  (config-file easytier-configuration-config-file (default "/etc/sdwan/easytier.toml"))
+  ;; Flags appended to `easytier-core'.  Some options exist only as command-line
+  ;; arguments and cannot be expressed in the TOML — in particular
+  ;; --config-server, which is how a control server hands this node its whole
+  ;; configuration, and --machine-id, the identity deciding which configuration
+  ;; the server returns.  Verified against easytier-core 2.7.1: "machine_id",
+  ;; "hostname" and "peers" are TOML keys; "config_server" is not — flag only.
+  (extra-arguments easytier-configuration-extra-arguments (default '())))
 
 (define (easytier-shepherd-service config)
   (let ((pkg (easytier-configuration-package config))
-        (cfg (easytier-configuration-config-file config)))
+        (cfg (easytier-configuration-config-file config))
+        (extra (easytier-configuration-extra-arguments config)))
     (list
      (shepherd-service
       (documentation "EasyTier mesh node (P1 transport).")
@@ -163,11 +172,15 @@
                  ;; No config = not provisioned.  Run an idle placeholder so the
                  ;; unit reports "running" instead of "failed", and log why:
                  ;; returning #f makes shepherd flag it failing and respawn-loop.
-                 (mkdir-p (dirname #$cfg))
-                 (if (file-exists? #$cfg)
+                 ;;
+                 ;; When EXTRA-ARGUMENTS is non-empty the service runs regardless:
+                 ;; a --config-server invocation gets its configuration from the
+                 ;; server, so a missing local TOML is not "unprovisioned".
+                 (if (or (and (string? #$cfg) (file-exists? #$cfg)) (pair? #$extra))
                      (make-forkexec-constructor
-                      (list #$(file-append pkg "/bin/easytier-core")
-                            "-c" #$cfg)
+                      (append (list #$(file-append pkg "/bin/easytier-core"))
+                              (if (and (string? #$cfg) (file-exists? #$cfg)) (list "-c" #$cfg) '())
+                              #$extra)
                       #:log-file "/var/log/easytier.log")
                      (begin
                        (format #t "easytier: ~a absent — idle until scripts/sdwan-join.sh provisions it~%" #$cfg)
