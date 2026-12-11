@@ -1,0 +1,18 @@
+GeoSite / GeoIP databases for mihomo, vendored at the dated release.
+
+Upstream   https://github.com/MetaCubeX/meta-rules-dat
+Release    202610232206
+Asset      geosite.dat  9cb5ab39ce601ad17d4077909b4d4e943c212af7baa658a612adc64e1c201ca4
+           geoip.dat    a6271d3c96361d96156e6d3f7cf1550ef21b00d2f951deb772f464db91e89ac5
+Why vendored  a fresh checkout must build.  An earlier revision kept these out of
+           git and read them from the build host (`scripts/fetch-geodata.sh'),
+           so `guix pull' could not compile the channel at all unless that script
+           had been run first -- a host fact masquerading as a repo one.
+Why dated  the package pins a DATED release so an image rebuild reproduces
+           byte-for-byte; the long-lived host moves onto `latest' through the
+           geo-update service at runtime (templates/services/egress.scm), which is
+           where freshness belongs.
+How to bump  fetch the new release, update `version' in the package files, and
+           record the two sha256 above.  Package version and hash table must
+           agree or the build fails honestly.
+License    CC-BY-SA 4.0 (upstream)

@@ -1,5 +1,10 @@
 ;; Channel metadata.  Nothing here is secret: it tells `guix pull' where the
 ;; committers' public keys are.
+;;
+;; `directory' bounds the compile: `guix pull' loads and compiles EVERY .scm
+;; under it, so anything outside modules/ (the documentation environment in
+;; guix.scm, the docs sources) is never touched and can never fail the pull.
 (channel
  (version 0)
+ (directory "modules")
  (keyring-reference "keyring"))

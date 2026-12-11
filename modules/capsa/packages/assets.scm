@@ -38,7 +38,7 @@ the module is located by walking it."
           (else (loop (cdr dirs))))))
 
 (define (asset-directory)
-  "Absolute path of modules/templates/assets."
+  "Absolute path of modules/capsa/assets."
   (canonicalize-path
    (string-append (module-directory "capsa/packages/assets.scm") "/../assets")))
 
@@ -61,20 +61,24 @@ the module is located by walking it."
   (list (string-append "https://gh-proxy.com/https://github.com/" path)
         (string-append "https://github.com/" path)))
 
-;;; Vendored data file lookup.  The directory is a build-host fact, not a repo
-;;; one: keeping 27 MB of database in git would bloat every clone for no gain,
-;;; while the hash in each package still decides the derivation.
-(define %geodata-directory
-  ;; Where GeoSite.dat / GeoIP.dat sit at BUILD time.  They are large and
-  ;; change often, so they are not in the repository: run scripts/fetch-geodata.sh
-  ;; first (it writes ./geodata), or point this at a directory you keep.
-  (or (getenv "GUIX_TEMPLATES_GEODATA") "geodata"))
+;;; Vendored geodata lookup.
+;;;
+;;; GeoSite/GeoIP databases ship with the repository rather than being
+;;; provisioned per build host.  They are data like `assets/' already is:
+;;; the package version + content hash pin the derivation, and a build from a
+;;; clean checkout must produce the same store path, which a host-local file
+;;; cannot promise -- a fresh machine without `scripts/fetch-geodata.sh' run
+;;; could not even *load* the module.  Located through %load-path like
+;;; asset-directory, so the answer does not depend on the caller's working
+;;; directory or on the channel being consumed from a checkout rather than from
+;;; the store.
+(define (geodata-directory)
+  "Absolute path of modules/capsa/assets/geodata."
+  (canonicalize-path
+   (string-append (module-directory "capsa/packages/assets.scm") "/../assets/geodata")))
 
 (define (geodata-path file)
-  (let ((path (string-append %geodata-directory "/" file)))
+  (let ((path (string-append (geodata-directory) "/" file)))
     (unless (file-exists? path)
-      (error (string-append
-              "geodata not found: " path "\n"
-              "Run scripts/fetch-geodata.sh (writes ./geodata), or set "
-              "GUIX_TEMPLATES_GEODATA to a directory containing " file ".")))
+      (error (string-append "geodata not found: " path)))
     path))
