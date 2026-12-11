@@ -7,4 +7,20 @@
 (channel
  (version 0)
  (directory "modules")
+ ;; Build dependencies.  `modules/capsa/services/sdwan.scm' reaches into
+ ;; `(nongnu packages vpn)' for ZeroTier, so compiling this channel's modules
+ ;; needs nonguix's own modules on the load path -- without it the build dies
+ ;; with `module-variable: Wrong type argument ... #f', because the @-form
+ ;; resolves the interface to #f and then refs a variable off it.  The name is
+ ;; matched against the channel list the puller already uses
+ ;; (common/channels.scm), so this adds an edge to the nonguix instance already
+ ;; pinned there rather than fetching a second copy.
+ ;;
+ ;; The name is written BARE: `read-channel-metadata' takes it as read, while
+ ;; the instances from channels.scm carry a symbol, and the lookup is
+ ;; `vhash-assq'.  A string never `eq?'s a symbol, so quoting it here makes
+ ;; resolve-dependencies raise match-error instead of finding the instance.
+ (dependencies
+  ((name nonguix)
+   (url "https://ds425plus.nb.internal/git/forgejo/Zhen-LinHuo/nonguix")))
  (keyring-reference "keyring"))
