@@ -20,9 +20,18 @@ Concise, present-tense, forward-looking. State rules, not history.
 - Every commit is signed. The identity and signing key are pinned in this
   repository's own git configuration (`git config --local`), never inherited
   from a global config, so a silent global change cannot re-attribute history.
+- `master` takes **fast-forward merges only** — never a forge "merge commit".
+  `guix pull` verifies a signature on *every* commit between the channel
+  introduction and the pin, and an unsigned merge commit inside that range
+  aborts the pull with `commit <sha> lacks a signature`. One already exists
+  here (the PR #2 merge), which is why the introduction is anchored after it
+  rather than at the repository's first commit. Feature branches are rebased
+  onto `master` and merged with `git merge --ff-only`; the pin must name a
+  signed commit, and the introduction a signed commit that carries
+  `.guix-authorizations` with no unsigned commit between them.
 - Every push goes to **both** copies: this repository is published on GitHub
-  and mirrored privately with the same history, so `git push origin main` and
-  `git push mirror main` are one operation in two places — a push that reaches
+  and mirrored privately with the same history, so `git push origin master` and
+  `git push mirror master` are one operation in two places — a push that reaches
   only one of them leaves the pair divergent, which the pure-mirror model
   cannot tolerate. The mirror's URL lives in the local layer, not here.
 - Nothing private enters this repository: no internal hostnames, no private
@@ -35,7 +44,7 @@ Concise, present-tense, forward-looking. State rules, not history.
   Guix's own repositories are on `master`; a forge's default is not a reason
   to contradict the tool that consumes this repository.
 - Every commit is signed, and the keyring carries the keys that sign them:
-  `.guix-authorizations` on `main` lists the fingerprints, and the `keyring`
+  `.guix-authorizations` on `master` lists the fingerprints, and the `keyring`
   branch holds the matching `.key` files. Adding a committer means adding both
   — a fingerprint without its key leaves `guix pull` unable to verify anything
   after the introduction, and a key without a fingerprint authorises nobody.
