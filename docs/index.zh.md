@@ -90,8 +90,8 @@ dialect 的编译器，除此之外没有别人用它，所以 `sift lint` 与 `
 ```text
 .guix-channel       通道元数据——要认证的 keyring 分支
 .guix-authorizations
-capsa/packages/     每个包一个模块
-capsa/assets/       随仓的源与数据，每个目录带一份 PROVENANCE
+modules/capsa/packages/   每个包一个模块
+modules/capsa/assets/     随仓的源与数据，每个目录带一份 PROVENANCE
 LICENSE
 README.md
 ```

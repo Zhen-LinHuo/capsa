@@ -67,8 +67,8 @@ the module is located by walking it."
 ;;; provisioned per build host.  They are data like `assets/' already is:
 ;;; the package version + content hash pin the derivation, and a build from a
 ;;; clean checkout must produce the same store path, which a host-local file
-;;; cannot promise -- a fresh machine without `scripts/fetch-geodata.sh' run
-;;; could not even *load* the module.  Located through %load-path like
+;;; cannot promise -- a fresh machine could not even *load* the module.  Located
+;;; through %load-path like
 ;;; asset-directory, so the answer does not depend on the caller's working
 ;;; directory or on the channel being consumed from a checkout rather than from
 ;;; the store.

@@ -66,14 +66,17 @@ the channels you trust explicitly if you would rather say so up front.
 | `glibc-getent` | Query the name service switch, without glibc on PATH |
 | `sift` | Formatter and linter for Scheme, Emacs Lisp and Common Lisp, from our fork |
 
-Packages come from two places.  `gradus`, `floorp`, `metacubexd`,
-`mihomo-geodata` and `mihomo-geoip` are pinned to a public release URL, so the
-channel itself carries no bytes for them — the sha256 in each origin is what
-decides the derivation.  `dnsproxy`, `netbird`, `easytier`, `quota` and
-`sift` are **vendored** under `capsa/assets/` instead: their build hosts cannot
+Packages come from two places.  `gradus`, `floorp` and `metacubexd` are pinned
+to a public release URL, so the channel itself carries no bytes for them — the
+sha256 in each origin is what decides the derivation.  `mihomo-geodata`,
+`mihomo-geoip`, `dnsproxy`, `netbird`, `easytier`, `quota` and
+`sift` are **vendored** under `modules/capsa/assets/`: their build hosts cannot
 reach the upstream reliably, `easytier` is a self-built release that no public
 mirror carries at all, and `sift`'s commit is in neither Guix's cache nor any
-content-addressed mirror, so a `git-fetch` origin failed outright.  Those are
+content-addressed mirror, so a `git-fetch` origin failed outright.  The two
+geodata databases additionally have to be present at *load* time — the package
+builds from a `local-file`, so a build host without them could not even load
+the module, let alone build from it.  Those are
 ordinary files in this repository — verify them by the hash in the package, not
 by where they came from.
 

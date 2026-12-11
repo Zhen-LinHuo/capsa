@@ -13,7 +13,7 @@ Concise, present-tense, forward-looking. State rules, not history.
 
 ## Principles
 
-- One package per file under `capsa/packages/`; the module name is the file
+- One package per file under `modules/capsa/packages/`; the module name is the file
   path, so the namespace cannot drift from the layout.
 - A package pins a source at a commit. Bump the pin in its own commit, never
   inside an unrelated change.

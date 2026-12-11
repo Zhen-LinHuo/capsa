@@ -99,8 +99,8 @@ a build cannot fetch for itself.
 ```text
 .guix-channel       channel metadata — the keyring branch to authenticate against
 .guix-authorizations
-capsa/packages/     one module per package
-capsa/assets/       vendored sources and data, each with its PROVENANCE
+modules/capsa/packages/   one module per package
+modules/capsa/assets/     vendored sources and data, each with its PROVENANCE
 LICENSE
 README.md
 ```

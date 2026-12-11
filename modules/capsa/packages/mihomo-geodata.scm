@@ -24,9 +24,10 @@
     (version "202610232206")
     ;; Source is a LOCAL FILE, not url-fetch: guix's downloader cannot reach
     ;; github from the build host (no CONNECT support, and the sandbox has its
-    ;; own loopback so a proxy on 127.0.0.1 is invisible anyway).  The file is
-    ;; provisioned once per build host by scripts/fetch-geodata.sh, and the hash
-    ;; below pins its content exactly as a url-fetch hash would.
+    ;; own loopback so a proxy on 127.0.0.1 is invisible anyway).  The file
+    ;; ships with the repository under assets/geodata/, located through
+    ;; %load-path, and the hash below pins its content exactly as a url-fetch
+    ;; hash would.
     (source (local-file (geodata-path "geosite.dat") "geosite.dat"))
     (build-system trivial-build-system)
     (arguments
