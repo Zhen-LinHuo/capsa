@@ -175,12 +175,16 @@
                  'not-provisioned))))
       ;; The stop procedure sees whatever `start' returned, so it has to cope
       ;; with the sentinel as well as with a real pid.
+      ;; Return #f, not #t: shepherd reads a stop result as the NEW running
+      ;; value, so #t marks the service still-running with the value `#t' —
+      ;; at teardown that value then blows up inside boot-9.scm (the
+      ;; wrong-type error seen on every shutdown).  #f is the "stopped" result.
       (stop #~(lambda (running)
                 (when (integer? running)
                   (catch 'system-error
                     (lambda () (kill running 15))
-                    (lambda args #t)))
-                #t))))))
+                    (lambda args #f)))
+                #f))))))
 
 (define mihomo-service-type
   (service-type
