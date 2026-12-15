@@ -176,18 +176,19 @@
                  ;; When EXTRA-ARGUMENTS is non-empty the service runs regardless:
                  ;; a --config-server invocation gets its configuration from the
                  ;; server, so a missing local TOML is not "unprovisioned".
-                 ;; #$extra must be lowered as (list ...), not written raw:
-                 ;; a bare ("-w" ...) in expression position is a call to the
-                 ;; string "-w", which is exactly how this service used to die
-                 ;; with `Wrong type to apply: "-w"'.  Wrapping with (apply
-                 ;; list ...) makes the embedded datum a list call, so both
-                 ;; the (pair? ...) test and the append get a real list.
+                 ;; #$extra is a LIST VALUE spliced into expression position.  A
+                 ;; bare ("-w" ...) there is a call to the string "-w", which is
+                 ;; how this service died with `Wrong type to apply: "-w"'.
+                 ;; (apply list ...) does NOT help: it lowers to the same
+                 ;; unquoted datum (measured with gexp->approximate-sexp).  The
+                 ;; datum must be QUOTED, so the guard and the append receive a
+                 ;; literal list instead of a call.
                  (if (or (and (string? #$cfg) (file-exists? #$cfg))
-                         (pair? #$(apply list extra)))
+                         (pair? (quote #$extra)))
                      (make-forkexec-constructor
                       (append (list #$(file-append pkg "/bin/easytier-core"))
                               (if (and (string? #$cfg) (file-exists? #$cfg)) (list "-c" #$cfg) '())
-                              #$(apply list extra))
+                              (quote #$extra))
                       #:log-file "/var/log/easytier.log")
                      (begin
                        (format #t "easytier: ~a absent — idle until scripts/sdwan-join.sh provisions it~%" #$cfg)
