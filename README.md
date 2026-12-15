@@ -65,6 +65,7 @@ the channels you trust explicitly if you would rather say so up front.
 | `quota` | Tools for the Linux disk quota subsystem |
 | `glibc-getent` | Query the name service switch, without glibc on PATH |
 | `sift` | Formatter and linter for Scheme, Emacs Lisp and Common Lisp, from our fork |
+| `fds` | NIST Fire Dynamics Simulator — LES fire and smoke solver, built from source with gfortran + Open MPI and HYPRE |
 
 Packages come from two places.  `gradus`, `floorp` and `metacubexd` are pinned
 to a public release URL, so the channel itself carries no bytes for them — the
