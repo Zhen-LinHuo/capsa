@@ -29,6 +29,13 @@ Concise, present-tense, forward-looking. State rules, not history.
   onto `master` and merged with `git merge --ff-only`; the pin must name a
   signed commit, and the introduction a signed commit that carries
   `.guix-authorizations` with no unsigned commit between them.
+- **Pull requests are not used as a merge gate.** The forge's merge button
+  produces a merge commit signed by the forge (not an authorized key), and
+  its rebase / squash options produce an unsigned commit — every path breaks
+  `guix pull`'s signature check. Review happens before the merge, by the
+  agent (or a person) on the branch itself; the branch is then rebased and
+  pushed with a fast-forward. A PR, if opened at all, is a discussion record
+  and is never merged through the UI.
 - Every push goes to **both** copies: this repository is published on GitHub
   and mirrored privately with the same history, so `git push origin master` and
   `git push mirror master` are one operation in two places — a push that reaches
