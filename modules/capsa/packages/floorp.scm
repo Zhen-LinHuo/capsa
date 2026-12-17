@@ -35,6 +35,7 @@
   #:use-module (gnu packages gtk)                  ; gtk+ (=GTK3) glib
   #:use-module (gnu packages xorg)                 ; libX11 …
   #:use-module (gnu packages linux)                ; alsa-lib
+  #:use-module (gnu packages pulseaudio)           ; libpulse.so.0, dlopened by cubeb
   #:use-module (gnu packages glib)                 ; dbus
   #:use-module (gnu packages fontutils)             ; fontconfig freetype
   #:use-module ((guix licenses) #:prefix license:))
@@ -99,6 +100,7 @@
                                 #$(file-append at-spi2-core "/lib") ; libatk-1.0 (merged in here)
                                 #$(file-append gdk-pixbuf "/lib")
                                 #$(file-append alsa-lib "/lib")
+                                #$(file-append pulseaudio "/lib")
                                 #$(file-append dbus "/lib")
                                 #$(file-append freetype "/lib")
                                 #$(file-append fontconfig "/lib")
@@ -214,6 +216,7 @@
                                   #$(file-append at-spi2-core "/lib")
                                   #$(file-append gdk-pixbuf "/lib")
                                   #$(file-append alsa-lib "/lib")
+                                  #$(file-append pulseaudio "/lib")
                                   #$(file-append dbus "/lib")
                                   #$(file-append freetype "/lib")
                                   #$(file-append fontconfig "/lib")
@@ -267,6 +270,7 @@ StartupWMClass=floorp
              '("16" "32" "48" "64" "128"))))))
     (inputs
      (list alsa-lib
+           pulseaudio
            at-spi2-core                    ; libatk-1.0 — atk was merged into it
            cairo
            dbus
