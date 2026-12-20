@@ -36,6 +36,7 @@
   #:use-module (gnu packages xorg)                 ; libX11 …
   #:use-module (gnu packages linux)                ; alsa-lib
   #:use-module (gnu packages pulseaudio)           ; libpulse.so.0, dlopened by cubeb
+  #:use-module (gnu packages video)                ; libavcodec.so.6x, dlopened for H.264
   #:use-module (gnu packages glib)                 ; dbus
   #:use-module (gnu packages fontutils)             ; fontconfig freetype
   #:use-module ((guix licenses) #:prefix license:))
@@ -101,6 +102,12 @@
                                 #$(file-append gdk-pixbuf "/lib")
                                 #$(file-append alsa-lib "/lib")
                                 #$(file-append pulseaudio "/lib")
+                                ;; libavcodec is dlopened by libxul for H.264:
+                                ;; the tarball ships no ffmpeg of its own (57
+                                ;; entries, none of them libav*), so without
+                                ;; this path canPlayType(mp4 avc1) returns ""
+                                ;; and bilibili refuses to play.
+                                #$(file-append ffmpeg "/lib")
                                 #$(file-append dbus "/lib")
                                 #$(file-append freetype "/lib")
                                 #$(file-append fontconfig "/lib")
@@ -217,6 +224,13 @@
                                   #$(file-append gdk-pixbuf "/lib")
                                   #$(file-append alsa-lib "/lib")
                                   #$(file-append pulseaudio "/lib")
+                                  ;; H.264: libxul dlopens libavcodec.so.6x
+                                  ;; (53..63 accepted; Guix ships 8.1.2 →
+                                  ;; .so.61).  Verified: with this dir on
+                                  ;; LD_LIBRARY_PATH canPlayType(mp4 avc1)
+                                  ;; flips from "" to "probably" and
+                                  ;; MediaSource.isTypeSupported(avc) to true.
+                                  #$(file-append ffmpeg "/lib")
                                   #$(file-append dbus "/lib")
                                   #$(file-append freetype "/lib")
                                   #$(file-append fontconfig "/lib")
@@ -271,6 +285,7 @@ StartupWMClass=floorp
     (inputs
      (list alsa-lib
            pulseaudio
+           ffmpeg                      ; libavcodec for H.264/AAC decode
            at-spi2-core                    ; libatk-1.0 — atk was merged into it
            cairo
            dbus
