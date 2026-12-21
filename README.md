@@ -66,6 +66,7 @@ the channels you trust explicitly if you would rather say so up front.
 | `glibc-getent` | Query the name service switch, without glibc on PATH |
 | `sift` | Formatter and linter for Scheme, Emacs Lisp and Common Lisp, from our fork |
 | `fds` | NIST Fire Dynamics Simulator — LES fire and smoke solver, built from source with gfortran + Open MPI and HYPRE |
+| `font-google-noto-{sans,serif}-{sc,hk,jp,kr}` | The per-region Noto Sans/Serif families Google Fonts publishes as standalone variable fonts (8 packages) |
 
 Packages come from two places.  `gradus`, `floorp` and `metacubexd` are pinned
 to a public release URL, so the channel itself carries no bytes for them — the
