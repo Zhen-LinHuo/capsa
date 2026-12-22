@@ -48,24 +48,10 @@
     (source
      (origin
        (method url-fetch)
-       (uri (string-append
-             "https://github.com/Floorp-Projects/Floorp/releases/download/v"
-             version "/floorp-linux-x86_64.tar.xz"))
-       ;; Slow-network escape hatch: this Guix's <origin> has no `mirrors`
-       ;; field (mirrors here are the mirror:// scheme backed by the compiled-in
-       ;; %mirrors host table), so the fallback is a pre-seed — a
-       ;; fixed-output's store path derives from (output name, hash) only, so
-       ;; ANY mirror URL of the same bytes registers the identical store item
-       ;; the derivation below expects:
-       ;;
-       ;;   env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY \
-       ;;     guix download "https://gh-proxy.com/https://github.com/Floorp-Projects/Floorp/releases/download/v<VER>/floorp-linux-x86_64.tar.xz"
-       ;;
-       ;; Measured on a LAN build host: direct-to-mirror 2.8 MB/s,
-       ;; mirror-through-proxy 44 KiB/s, github-through-proxy 35 KiB/s —
-       ;; mirror and proxy are alternatives, never combined.  The pinned
-       ;; sha256 makes a hostile mirror fail the build rather than ship
-       ;; tampered bytes.
+       (uri (let ((url (string-append
+                        "https://github.com/Floorp-Projects/Floorp/releases/download/v"
+                        version "/floorp-linux-x86_64.tar.xz")))
+              (list url (string-append "https://gh-proxy.com/" url))))
        (sha256
         (base32 "0ws0ci90rcbni3vl5rj4gz18qv8ksmpqnymb86chxm4dalgsrc08"))))
     (build-system trivial-build-system)
@@ -214,6 +200,31 @@
             ;; Wrapper: PATH entry, LD_LIBRARY_PATH for the dlopen tier,
             ;; updater kill-switch env, then exec the real binary.
             (mkdir-p bin)
+            ;; Gecko's audio utility broker honours LD_LIBRARY_PATH, but
+            ;; not the RUNPATH of libavcodec's dependencies.  Resolve only
+            ;; that library's linked set, inside the build sandbox.
+            (define (codec-directories library)
+              (let* ((pipe (open-pipe* OPEN_READ #$(file-append glibc "/bin/ldd")
+                                       library))
+                     (text (let loop ((chars '()))
+                             (let ((c (read-char pipe)))
+                               (if (eof-object? c)
+                                   (list->string (reverse chars))
+                                   (loop (cons c chars)))))))
+                (unless (and (zero? (close-pipe pipe))
+                             (string-contains text " => /")
+                             (not (string-contains text "not found")))
+                  (error "cannot resolve libavcodec dependencies" library text))
+                (let loop ((lines (string-split text #\newline)) (dirs '()))
+                  (if (null? lines)
+                      (string-join (sort dirs string<?) ":")
+                      (let* ((words (string-tokenize (car lines)))
+                             (dir (and (>= (length words) 3)
+                                       (string=? (cadr words) "=>")
+                                       (string-prefix? "/" (caddr words))
+                                       (dirname (canonicalize-path (caddr words))))))
+                        (loop (cdr lines) (if (and dir (not (member dir dirs)))
+                                             (cons dir dirs) dirs)))))))
             (let ((libpath (string-join
                             (list #$(file-append glibc "/lib")
                                   (string-append (assoc-ref %build-inputs "gcc") "/lib")
@@ -224,12 +235,7 @@
                                   #$(file-append gdk-pixbuf "/lib")
                                   #$(file-append alsa-lib "/lib")
                                   #$(file-append pulseaudio "/lib")
-                                  ;; H.264: libxul dlopens libavcodec.so.6x
-                                  ;; (53..63 accepted; Guix ships 8.1.2 →
-                                  ;; .so.61).  Verified: with this dir on
-                                  ;; LD_LIBRARY_PATH canPlayType(mp4 avc1)
-                                  ;; flips from "" to "probably" and
-                                  ;; MediaSource.isTypeSupported(avc) to true.
+                                  ;; H.264 and AAC use system FFmpeg.
                                   #$(file-append ffmpeg "/lib")
                                   #$(file-append dbus "/lib")
                                   #$(file-append freetype "/lib")
@@ -244,7 +250,9 @@
                                   #$(file-append libxdamage "/lib")
                                   #$(file-append libxcomposite "/lib")
                                   #$(file-append libxrender "/lib")
-                                  #$(file-append libxcb "/lib"))
+                                  #$(file-append libxcb "/lib")
+                                  (codec-directories
+                                   #$(file-append ffmpeg "/lib/libavcodec.so")))
                             ":")))
               (call-with-output-file (string-append bin "/floorp")
                 (lambda (port)
